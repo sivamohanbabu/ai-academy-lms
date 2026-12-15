@@ -12,7 +12,6 @@ export default function AiCopilotChatbot() {
   const [messages, setMessages] = useState([]);
   const messagesEndRef = useRef(null);
 
-  // Personalized greeting immediately after authenticated mount
   useEffect(() => {
     if (!user) return;
     setMessages([
@@ -93,10 +92,10 @@ export default function AiCopilotChatbot() {
             initial={{ opacity: 0, y: 10, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.96 }}
-            className="max-w-xs rounded-2xl bg-[#0d162a] border border-sky-400/40 shadow-2xl shadow-sky-950/50 p-3.5 text-xs text-slate-200 flex items-start gap-2.5"
+            className="max-w-xs rounded-2xl bg-white border border-sky-200 shadow-xl shadow-sky-900/10 p-3.5 text-xs text-slate-700 flex items-start gap-2.5"
           >
-            <div className="w-7 h-7 rounded-lg bg-sky-500/20 text-sky-300 flex items-center justify-center shrink-0 mt-0.5">
-              <Sparkles className="w-4 h-4" />
+            <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-sky-100 to-emerald-100 text-sky-700 flex items-center justify-center shrink-0 mt-0.5">
+              <Sparkles className="w-4 h-4 text-emerald-600" />
             </div>
             <div className="flex-1">
               <button
@@ -105,12 +104,12 @@ export default function AiCopilotChatbot() {
                   setIsOpen(true);
                   setShowGreetingBubble(false);
                 }}
-                className="text-left hover:text-sky-300 transition-colors font-medium"
+                className="text-left hover:text-sky-700 transition-colors font-medium"
               >
-                Hi <span className="text-sky-400 font-bold">{user.username}</span>! How can I help
+                Hi <span className="text-sky-600 font-bold">{user.username}</span>! How can I help
                 you today?
               </button>
-              <div className="text-[10px] font-mono text-slate-400 mt-1">
+              <div className="text-[10px] font-mono text-slate-500 mt-1">
                 {copilotContext.moduleTitle
                   ? `Context: ${copilotContext.moduleTitle}`
                   : 'AI Learning Copilot Ready'}
@@ -119,7 +118,7 @@ export default function AiCopilotChatbot() {
             <button
               type="button"
               onClick={() => setShowGreetingBubble(false)}
-              className="text-slate-500 hover:text-slate-300"
+              className="text-slate-400 hover:text-slate-600"
               aria-label="Dismiss greeting"
             >
               <X className="w-3.5 h-3.5" />
@@ -136,19 +135,17 @@ export default function AiCopilotChatbot() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 18, scale: 0.96 }}
             transition={{ duration: 0.2 }}
-            className="w-[92vw] sm:w-[400px] h-[520px] max-h-[78vh] rounded-2xl overflow-hidden bg-[#0a1020] border border-slate-700/90 shadow-2xl shadow-black/70 flex flex-col"
+            className="w-[92vw] sm:w-[400px] h-[520px] max-h-[78vh] rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-2xl shadow-sky-950/15 flex flex-col"
           >
             {/* Header */}
-            <div className="px-4 py-3 bg-gradient-to-r from-sky-950/90 via-indigo-950/90 to-slate-950 border-b border-slate-800 flex items-center justify-between">
+            <div className="px-4 py-3 bg-gradient-to-r from-sky-600 to-emerald-600 flex items-center justify-between text-white">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-300">
+                <div className="w-8 h-8 rounded-xl bg-white/20 border border-white/30 flex items-center justify-center text-white">
                   <Bot className="w-4 h-4" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-white leading-none">
-                    AI Learning Copilot
-                  </h4>
-                  <p className="text-[11px] font-mono text-sky-300/90 mt-1 truncate max-w-[230px]">
+                  <h4 className="text-sm font-bold leading-none">AI Learning Copilot</h4>
+                  <p className="text-[11px] font-mono text-sky-100 mt-1 truncate max-w-[230px]">
                     {copilotContext.lessonTitle
                       ? `${copilotContext.lessonTitle} (p.${copilotContext.currentPage})`
                       : copilotContext.moduleTitle || 'Catalog Assistant'}
@@ -158,7 +155,7 @@ export default function AiCopilotChatbot() {
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"
+                className="p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/15"
                 aria-label="Close Copilot"
               >
                 <X className="w-4 h-4" />
@@ -166,17 +163,17 @@ export default function AiCopilotChatbot() {
             </div>
 
             {/* Messages */}
-            <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-[#070b14]">
+            <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-gradient-to-b from-slate-50 to-sky-50/30">
               {messages.map((m) => (
                 <div
                   key={m.id}
                   className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}
                 >
                   <div
-                    className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed whitespace-pre-line ${
+                    className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed whitespace-pre-line shadow-sm ${
                       m.role === 'user'
-                        ? 'bg-sky-500 text-slate-950 font-medium rounded-br-sm'
-                        : 'bg-slate-900 border border-slate-800 text-slate-200 rounded-bl-sm'
+                        ? 'bg-gradient-to-r from-sky-600 to-emerald-600 text-white font-medium rounded-br-sm'
+                        : 'bg-white border border-slate-200 text-slate-800 rounded-bl-sm'
                     }`}
                   >
                     {m.text}
@@ -185,7 +182,7 @@ export default function AiCopilotChatbot() {
               ))}
               {sending && (
                 <div className="flex justify-start">
-                  <div className="rounded-2xl px-3.5 py-2 bg-slate-900 border border-slate-800 text-xs font-mono text-sky-300">
+                  <div className="rounded-2xl px-3.5 py-2 bg-white border border-sky-200 text-xs font-mono text-sky-700">
                     Analyzing module context...
                   </div>
                 </div>
@@ -194,13 +191,13 @@ export default function AiCopilotChatbot() {
             </div>
 
             {/* Quick Prompt Chips */}
-            <div className="px-3 py-2 bg-slate-950/90 border-t border-slate-800/80 flex flex-wrap gap-1.5">
+            <div className="px-3 py-2 bg-white border-t border-slate-200 flex flex-wrap gap-1.5">
               {quickPrompts.map((prompt) => (
                 <button
                   key={prompt}
                   type="button"
                   onClick={() => sendMessage(prompt)}
-                  className="px-2.5 py-1 rounded-full text-[11px] bg-slate-900 hover:bg-sky-500/20 text-slate-300 hover:text-sky-300 border border-slate-700/80 transition-colors"
+                  className="px-2.5 py-1 rounded-full text-[11px] bg-sky-50 hover:bg-emerald-50 text-sky-800 hover:text-emerald-800 border border-sky-200 transition-colors"
                 >
                   {prompt}
                 </button>
@@ -213,19 +210,19 @@ export default function AiCopilotChatbot() {
                 e.preventDefault();
                 sendMessage();
               }}
-              className="p-3 bg-[#0a1020] border-t border-slate-800 flex items-center gap-2"
+              className="p-3 bg-white border-t border-slate-200 flex items-center gap-2"
             >
               <input
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask about this module or PDF..."
-                className="flex-1 bg-slate-950 border border-slate-800 focus:border-sky-500 rounded-xl px-3 py-2 text-xs sm:text-sm text-white placeholder-slate-500 outline-none"
+                className="flex-1 bg-slate-50 border border-slate-200 focus:border-sky-500 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-900 placeholder-slate-400 outline-none"
               />
               <button
                 type="submit"
                 disabled={sending || !input.trim()}
-                className="p-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 disabled:opacity-40 text-slate-950 transition-colors"
+                className="p-2.5 rounded-xl bg-gradient-to-r from-sky-600 to-emerald-600 hover:from-sky-500 hover:to-emerald-500 disabled:opacity-40 text-white transition-colors"
                 aria-label="Send message"
               >
                 <Send className="w-4 h-4" />
@@ -242,7 +239,7 @@ export default function AiCopilotChatbot() {
           setIsOpen((prev) => !prev);
           setShowGreetingBubble(false);
         }}
-        className="inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-semibold text-sm shadow-xl shadow-sky-500/25 transition-transform hover:scale-105"
+        className="inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-gradient-to-r from-sky-600 to-emerald-600 hover:from-sky-500 hover:to-emerald-500 text-white font-semibold text-sm shadow-lg shadow-sky-600/25 transition-transform hover:scale-105"
       >
         <MessageSquare className="w-4 h-4" />
         <span>AI Copilot</span>

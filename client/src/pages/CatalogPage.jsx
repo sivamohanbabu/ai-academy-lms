@@ -82,8 +82,8 @@ export default function CatalogPage() {
       {/* Filter & Search Toolbar */}
       <section className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="flex items-center gap-2 flex-wrap">
-          <span className="inline-flex items-center gap-1.5 text-xs font-mono uppercase text-slate-400 mr-1">
-            <Layers className="w-3.5 h-3.5 text-sky-400" />
+          <span className="inline-flex items-center gap-1.5 text-xs font-mono uppercase text-slate-500 mr-1">
+            <Layers className="w-3.5 h-3.5 text-sky-600" />
             Tech Stacks:
           </span>
           {stacks.map((stack) => (
@@ -93,8 +93,8 @@ export default function CatalogPage() {
               onClick={() => setSelectedStack(stack)}
               className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all border ${
                 selectedStack === stack
-                  ? 'bg-sky-500 text-slate-950 border-sky-400 font-semibold'
-                  : 'bg-slate-900/90 text-slate-300 border-slate-800 hover:border-slate-700'
+                  ? 'bg-gradient-to-r from-sky-600 to-emerald-600 text-white border-transparent font-semibold shadow-sm'
+                  : 'bg-white text-slate-700 border-slate-200 hover:border-sky-300 hover:bg-sky-50/60'
               }`}
             >
               {stack}
@@ -104,18 +104,18 @@ export default function CatalogPage() {
 
         <div className="flex items-center gap-3">
           <div className="relative flex-1 sm:w-64">
-            <Search className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search modules or stacks..."
-              className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-900/90 border border-slate-800 focus:border-sky-500 text-sm text-white placeholder-slate-500 outline-none"
+              className="w-full pl-9 pr-3 py-2 rounded-xl bg-white border border-slate-200 focus:border-sky-500 text-sm text-slate-900 placeholder-slate-400 outline-none shadow-sm"
             />
           </div>
           <Link
             to="/studio"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-400/30 text-xs font-semibold whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold whitespace-nowrap"
           >
             <PlusCircle className="w-4 h-4" />
             <span>New Module</span>
@@ -129,18 +129,18 @@ export default function CatalogPage() {
           {[1, 2, 3, 4, 5, 6].map((n) => (
             <div
               key={n}
-              className="h-96 rounded-2xl bg-slate-900/70 border border-slate-800 animate-pulse"
+              className="h-96 rounded-2xl bg-white border border-slate-200 animate-pulse"
             />
           ))}
         </div>
       ) : error ? (
-        <div className="rounded-2xl bg-rose-950/40 border border-rose-500/40 p-6 text-sm text-rose-200">
+        <div className="rounded-2xl bg-rose-50 border border-rose-200 p-6 text-sm text-rose-700">
           {error}
         </div>
       ) : filteredModules.length === 0 ? (
-        <div className="rounded-2xl bg-slate-900/60 border border-slate-800 p-10 text-center space-y-2">
-          <p className="text-base font-semibold text-white">No AI modules match your filter.</p>
-          <p className="text-xs text-slate-400">
+        <div className="rounded-2xl bg-white border border-slate-200 p-10 text-center space-y-2 shadow-sm">
+          <p className="text-base font-semibold text-slate-900">No AI modules match your filter.</p>
+          <p className="text-xs text-slate-500">
             Clear your search query or create a new module inside the Instructor Studio.
           </p>
         </div>

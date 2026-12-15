@@ -15,22 +15,25 @@ export default function Navbar() {
   const navLinkClass = ({ isActive }) =>
     `inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-all ${
       isActive
-        ? 'bg-sky-500/15 text-sky-300 border border-sky-400/30 shadow-sm shadow-sky-500/10'
-        : 'text-slate-300 hover:text-white hover:bg-slate-800/70 border border-transparent'
+        ? 'bg-gradient-to-r from-sky-50 to-emerald-50 text-sky-700 border border-sky-300/80 shadow-sm'
+        : 'text-slate-600 hover:text-slate-900 hover:bg-sky-50/70 border border-transparent'
     }`;
 
   return (
-    <header className="sticky top-0 z-40 backdrop-blur-xl bg-[#060913]/85 border-b border-slate-800/80">
+    <header className="sticky top-0 z-40 backdrop-blur-xl bg-white/90 border-b border-slate-200/90 shadow-sm shadow-sky-950/5">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         <NavLink to="/" className="flex items-center gap-3 group">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-sky-500/20 group-hover:scale-105 transition-transform">
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-emerald-500 flex items-center justify-center shadow-md shadow-sky-500/20 group-hover:scale-105 transition-transform">
             <Cpu className="w-5 h-5 text-white" />
           </div>
           <div>
-            <span className="font-bold tracking-tight text-white text-base block leading-none">
-              AI Academy <span className="text-sky-400">LMS</span>
+            <span className="font-bold tracking-tight text-slate-900 text-base block leading-none">
+              AI Academy{' '}
+              <span className="bg-gradient-to-r from-sky-600 to-emerald-600 bg-clip-text text-transparent">
+                LMS
+              </span>
             </span>
-            <span className="text-[11px] font-mono text-slate-400">
+            <span className="text-[11px] font-mono text-slate-500">
               Enterprise Engineering Platform
             </span>
           </div>
@@ -52,16 +55,16 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900/90 border border-slate-700/80">
-            <UserCheck className="w-3.5 h-3.5 text-emerald-400" />
-            <span className="text-xs font-medium text-slate-200">{user?.username}</span>
-            <span className="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-400/20">
+          <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-gradient-to-r from-sky-50 to-emerald-50 border border-sky-200/80">
+            <UserCheck className="w-3.5 h-3.5 text-emerald-600" />
+            <span className="text-xs font-semibold text-slate-800">{user?.username}</span>
+            <span className="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-200">
               {user?.role}
             </span>
           </div>
           <button
             onClick={handleLogout}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-rose-300 bg-slate-900/80 hover:bg-rose-500/10 border border-slate-800 hover:border-rose-500/30 transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-rose-700 bg-slate-100 hover:bg-rose-50 border border-slate-200 hover:border-rose-200 transition-colors"
             title="Sign out"
           >
             <LogOut className="w-3.5 h-3.5" />
@@ -71,7 +74,7 @@ export default function Navbar() {
       </div>
 
       {/* Mobile navigation strip */}
-      <div className="md:hidden border-t border-slate-800/80 px-3 py-2 flex items-center justify-around bg-[#080d1a]">
+      <div className="md:hidden border-t border-slate-200 px-3 py-2 flex items-center justify-around bg-white/95">
         <NavLink to="/" end className={navLinkClass}>
           <BookOpen className="w-4 h-4" />
           Catalog

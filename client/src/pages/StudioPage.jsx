@@ -187,67 +187,72 @@ export default function StudioPage() {
     <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 text-xs font-mono mb-2">
-            <Sparkles className="w-3.5 h-3.5" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-sky-50 to-emerald-50 border border-sky-200 text-sky-700 text-xs font-mono font-semibold mb-2">
+            <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
             <span>INSTRUCTOR UPLOAD STUDIO • MULTER + SQLITE3</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
             Create AI Modules &amp; Upload PDF Curriculum
           </h1>
-          <p className="text-sm text-slate-400 mt-1">
-            Uploaded PDFs are persisted in <code className="text-sky-300">server/uploads/</code>{' '}
-            and indexed immediately into <code className="text-sky-300">ai_academy.sqlite</code>.
+          <p className="text-sm text-slate-600 mt-1">
+            Uploaded PDFs are persisted in{' '}
+            <code className="text-sky-700 bg-sky-50 px-1.5 py-0.5 rounded">server/uploads/</code>{' '}
+            and indexed immediately into{' '}
+            <code className="text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">
+              ai_academy.sqlite
+            </code>
+            .
           </p>
         </div>
 
         <Link
           to="/"
-          className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200"
+          className="px-4 py-2 rounded-xl bg-white hover:bg-sky-50 border border-slate-200 text-xs font-semibold text-slate-700 shadow-sm"
         >
           View Live Catalog
         </Link>
       </div>
 
       {statusMsg && (
-        <div className="rounded-xl bg-emerald-950/50 border border-emerald-500/40 px-4 py-3 text-sm text-emerald-200 flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+        <div className="rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-sm text-emerald-800 flex items-center gap-2">
+          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
           <span>{statusMsg}</span>
         </div>
       )}
       {errorMsg && (
-        <div className="rounded-xl bg-rose-950/50 border border-rose-500/40 px-4 py-3 text-sm text-rose-200">
+        <div className="rounded-xl bg-rose-50 border border-rose-200 px-4 py-3 text-sm text-rose-700">
           {errorMsg}
         </div>
       )}
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Card 1: Create New AI Module */}
-        <section className="rounded-2xl bg-[#0b1120] border border-slate-800 p-6 space-y-4">
-          <div className="flex items-center gap-2.5 border-b border-slate-800 pb-3">
-            <FolderPlus className="w-5 h-5 text-sky-400" />
-            <h2 className="text-base font-bold text-white">1. Create New AI Tech-Stack Module</h2>
+        <section className="rounded-2xl bg-white border border-slate-200 p-6 space-y-4 shadow-sm">
+          <div className="flex items-center gap-2.5 border-b border-slate-100 pb-3">
+            <FolderPlus className="w-5 h-5 text-sky-600" />
+            <h2 className="text-base font-bold text-slate-900">1. Create New AI Tech-Stack Module</h2>
           </div>
 
           <form onSubmit={handleCreateModule} className="space-y-3.5">
             <div>
-              <label className="block text-xs font-medium text-slate-300 mb-1">Module Title *</label>
+              <label className="block text-xs font-medium text-slate-700 mb-1">Module Title *</label>
               <input
                 type="text"
                 required
                 value={modTitle}
                 onChange={(e) => setModTitle(e.target.value)}
                 placeholder="e.g., Speculative Decoding & TensorRT-LLM"
-                className="w-full rounded-xl bg-slate-950 border border-slate-800 focus:border-sky-500 px-3.5 py-2 text-sm text-white outline-none"
+                className="w-full rounded-xl bg-slate-50 border border-slate-200 focus:border-sky-500 focus:bg-white px-3.5 py-2 text-sm text-slate-900 outline-none"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1">AI Tech Stack *</label>
+                <label className="block text-xs font-medium text-slate-700 mb-1">AI Tech Stack *</label>
                 <select
                   value={modStack}
                   onChange={(e) => setModStack(e.target.value)}
-                  className="w-full rounded-xl bg-slate-950 border border-slate-800 focus:border-sky-500 px-3 py-2 text-sm text-white outline-none"
+                  className="w-full rounded-xl bg-slate-50 border border-slate-200 focus:border-sky-500 px-3 py-2 text-sm text-slate-900 outline-none"
                 >
                   {STACK_OPTIONS.map((s) => (
                     <option key={s} value={s}>
@@ -257,12 +262,12 @@ export default function StudioPage() {
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1">Difficulty &amp; Hours</label>
+                <label className="block text-xs font-medium text-slate-700 mb-1">Difficulty &amp; Hours</label>
                 <div className="flex gap-2">
                   <select
                     value={modLevel}
                     onChange={(e) => setModLevel(e.target.value)}
-                    className="flex-1 rounded-xl bg-slate-950 border border-slate-800 px-2.5 py-2 text-xs text-white outline-none"
+                    className="flex-1 rounded-xl bg-slate-50 border border-slate-200 px-2.5 py-2 text-xs text-slate-900 outline-none"
                   >
                     <option>Beginner</option>
                     <option>Intermediate</option>
@@ -274,55 +279,55 @@ export default function StudioPage() {
                     min="1"
                     value={modDuration}
                     onChange={(e) => setModDuration(e.target.value)}
-                    className="w-20 rounded-xl bg-slate-950 border border-slate-800 px-2.5 py-2 text-xs text-white outline-none"
+                    className="w-20 rounded-xl bg-slate-50 border border-slate-200 px-2.5 py-2 text-xs text-slate-900 outline-none"
                   />
                 </div>
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-slate-300 mb-1">Subtitle</label>
+              <label className="block text-xs font-medium text-slate-700 mb-1">Subtitle</label>
               <input
                 type="text"
                 value={modSubtitle}
                 onChange={(e) => setModSubtitle(e.target.value)}
                 placeholder="Short Udemy-style tagline..."
-                className="w-full rounded-xl bg-slate-950 border border-slate-800 focus:border-sky-500 px-3.5 py-2 text-sm text-white outline-none"
+                className="w-full rounded-xl bg-slate-50 border border-slate-200 focus:border-sky-500 focus:bg-white px-3.5 py-2 text-sm text-slate-900 outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-slate-300 mb-1">Curriculum Summary</label>
+              <label className="block text-xs font-medium text-slate-700 mb-1">Curriculum Summary</label>
               <textarea
                 rows={2}
                 value={modSummary}
                 onChange={(e) => setModSummary(e.target.value)}
                 placeholder="Architectural objectives for students and AI Copilot context..."
-                className="w-full rounded-xl bg-slate-950 border border-slate-800 focus:border-sky-500 px-3.5 py-2 text-sm text-white outline-none"
+                className="w-full rounded-xl bg-slate-50 border border-slate-200 focus:border-sky-500 focus:bg-white px-3.5 py-2 text-sm text-slate-900 outline-none"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
-                <span className="font-medium text-slate-300 block">
+              <div className="p-3 rounded-xl bg-sky-50/60 border border-sky-200/80 space-y-1">
+                <span className="font-medium text-slate-700 block">
                   Custom Cover (optional — else Dummy SVG)
                 </span>
                 <input
                   type="file"
                   accept=".png,.jpg,.jpeg,.webp,.svg"
                   onChange={(e) => setModCoverFile(e.target.files?.[0] || null)}
-                  className="text-slate-400 w-full"
+                  className="text-slate-600 w-full"
                 />
               </div>
-              <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
-                <span className="font-medium text-slate-300 block">
+              <div className="p-3 rounded-xl bg-emerald-50/60 border border-emerald-200/80 space-y-1">
+                <span className="font-medium text-slate-700 block">
                   Initial Lesson PDF (optional)
                 </span>
                 <input
                   type="file"
                   accept=".pdf,application/pdf"
                   onChange={(e) => setModPdfFile(e.target.files?.[0] || null)}
-                  className="text-slate-400 w-full"
+                  className="text-slate-600 w-full"
                 />
               </div>
             </div>
@@ -330,7 +335,7 @@ export default function StudioPage() {
             <button
               type="submit"
               disabled={creatingMod}
-              className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-sm disabled:opacity-50"
+              className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-gradient-to-r from-sky-600 to-emerald-600 hover:from-sky-500 hover:to-emerald-500 text-white font-semibold text-sm disabled:opacity-50 shadow-sm"
             >
               <UploadCloud className="w-4 h-4" />
               {creatingMod ? 'Creating Module...' : 'Create AI Module'}
@@ -340,19 +345,19 @@ export default function StudioPage() {
 
         {/* Column 2: Upload Lesson PDF + Replace Dummy Cover */}
         <div className="space-y-6">
-          <section className="rounded-2xl bg-[#0b1120] border border-slate-800 p-6 space-y-4">
-            <div className="flex items-center gap-2.5 border-b border-slate-800 pb-3">
-              <FileUp className="w-5 h-5 text-emerald-400" />
-              <h2 className="text-base font-bold text-white">2. Upload PDF Lesson to Module</h2>
+          <section className="rounded-2xl bg-white border border-slate-200 p-6 space-y-4 shadow-sm">
+            <div className="flex items-center gap-2.5 border-b border-slate-100 pb-3">
+              <FileUp className="w-5 h-5 text-emerald-600" />
+              <h2 className="text-base font-bold text-slate-900">2. Upload PDF Lesson to Module</h2>
             </div>
 
             <form onSubmit={handleUploadLesson} className="space-y-3.5">
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1">Target Module *</label>
+                <label className="block text-xs font-medium text-slate-700 mb-1">Target Module *</label>
                 <select
                   value={targetModuleId}
                   onChange={(e) => setTargetModuleId(e.target.value)}
-                  className="w-full rounded-xl bg-slate-950 border border-slate-800 focus:border-sky-500 px-3 py-2 text-sm text-white outline-none"
+                  className="w-full rounded-xl bg-slate-50 border border-slate-200 focus:border-sky-500 px-3 py-2 text-sm text-slate-900 outline-none"
                 >
                   {modules.map((m) => (
                     <option key={m.id} value={m.id}>
@@ -364,7 +369,7 @@ export default function StudioPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-medium text-slate-300 mb-1">
+                  <label className="block text-xs font-medium text-slate-700 mb-1">
                     Lesson Title *
                   </label>
                   <input
@@ -373,23 +378,23 @@ export default function StudioPage() {
                     value={lessonTitle}
                     onChange={(e) => setLessonTitle(e.target.value)}
                     placeholder="e.g., Quantization Benchmarks PDF"
-                    className="w-full rounded-xl bg-slate-950 border border-slate-800 focus:border-sky-500 px-3.5 py-2 text-sm text-white outline-none"
+                    className="w-full rounded-xl bg-slate-50 border border-slate-200 focus:border-sky-500 focus:bg-white px-3.5 py-2 text-sm text-slate-900 outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1">Minutes</label>
+                  <label className="block text-xs font-medium text-slate-700 mb-1">Minutes</label>
                   <input
                     type="number"
                     min="5"
                     value={lessonDuration}
                     onChange={(e) => setLessonDuration(e.target.value)}
-                    className="w-full rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 text-sm text-white outline-none"
+                    className="w-full rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 text-sm text-slate-900 outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1">
+                <label className="block text-xs font-medium text-slate-700 mb-1">
                   Key Concepts (comma-separated for Copilot)
                 </label>
                 <input
@@ -397,36 +402,36 @@ export default function StudioPage() {
                   value={lessonConcepts}
                   onChange={(e) => setLessonConcepts(e.target.value)}
                   placeholder="FP8 Quantization, KV Cache, Tensor Parallelism"
-                  className="w-full rounded-xl bg-slate-950 border border-slate-800 focus:border-sky-500 px-3.5 py-2 text-sm text-white outline-none"
+                  className="w-full rounded-xl bg-slate-50 border border-slate-200 focus:border-sky-500 focus:bg-white px-3.5 py-2 text-sm text-slate-900 outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1">Lesson Summary</label>
+                <label className="block text-xs font-medium text-slate-700 mb-1">Lesson Summary</label>
                 <input
                   type="text"
                   value={lessonSummary}
                   onChange={(e) => setLessonSummary(e.target.value)}
                   placeholder="Brief engineering summary of the PDF..."
-                  className="w-full rounded-xl bg-slate-950 border border-slate-800 focus:border-sky-500 px-3.5 py-2 text-sm text-white outline-none"
+                  className="w-full rounded-xl bg-slate-50 border border-slate-200 focus:border-sky-500 focus:bg-white px-3.5 py-2 text-sm text-slate-900 outline-none"
                 />
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-950 border border-dashed border-slate-700 text-xs">
-                <label className="block font-medium text-slate-300 mb-1">PDF File (.pdf) *</label>
+              <div className="p-3 rounded-xl bg-emerald-50/50 border border-dashed border-emerald-300 text-xs">
+                <label className="block font-medium text-slate-700 mb-1">PDF File (.pdf) *</label>
                 <input
                   type="file"
                   required
                   accept=".pdf,application/pdf"
                   onChange={(e) => setLessonPdfFile(e.target.files?.[0] || null)}
-                  className="text-slate-300 w-full"
+                  className="text-slate-700 w-full"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={uploadingLesson}
-                className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm disabled:opacity-50"
+                className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm disabled:opacity-50 shadow-sm"
               >
                 <FileUp className="w-4 h-4" />
                 {uploadingLesson ? 'Uploading PDF...' : 'Upload & Index PDF Lesson'}
@@ -434,17 +439,17 @@ export default function StudioPage() {
             </form>
           </section>
 
-          <section className="rounded-2xl bg-[#0b1120] border border-slate-800 p-6 space-y-4">
-            <div className="flex items-center gap-2.5 border-b border-slate-800 pb-3">
-              <ImagePlus className="w-5 h-5 text-amber-400" />
-              <h2 className="text-base font-bold text-white">3. Replace Dummy Module Cover</h2>
+          <section className="rounded-2xl bg-white border border-slate-200 p-6 space-y-4 shadow-sm">
+            <div className="flex items-center gap-2.5 border-b border-slate-100 pb-3">
+              <ImagePlus className="w-5 h-5 text-sky-600" />
+              <h2 className="text-base font-bold text-slate-900">3. Replace Dummy Module Cover</h2>
             </div>
 
             <form onSubmit={handleReplaceCover} className="space-y-3">
               <select
                 value={coverModuleId}
                 onChange={(e) => setCoverModuleId(e.target.value)}
-                className="w-full rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 text-sm text-white outline-none"
+                className="w-full rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 text-sm text-slate-900 outline-none"
               >
                 {modules.map((m) => (
                   <option key={m.id} value={m.id}>
@@ -457,12 +462,12 @@ export default function StudioPage() {
                 required
                 accept=".png,.jpg,.jpeg,.webp,.svg"
                 onChange={(e) => setReplaceCoverFile(e.target.files?.[0] || null)}
-                className="text-xs text-slate-300 w-full"
+                className="text-xs text-slate-700 w-full"
               />
               <button
                 type="submit"
                 disabled={updatingCover}
-                className="w-full py-2 px-4 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/30 text-xs font-semibold"
+                className="w-full py-2 px-4 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs font-semibold"
               >
                 {updatingCover ? 'Updating Cover...' : 'Upload Custom Cover Asset'}
               </button>

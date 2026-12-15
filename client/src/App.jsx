@@ -12,7 +12,7 @@ import ArchitecturePage from './pages/ArchitecturePage';
 
 function AuthenticatedLayout() {
   return (
-    <div className="min-h-screen bg-[#060913] text-slate-100 flex flex-col">
+    <div className="min-h-screen bg-gradient-to-br from-white via-sky-50/45 to-emerald-50/45 text-slate-900 flex flex-col">
       <Navbar />
       <div className="flex-1">
         <Outlet />

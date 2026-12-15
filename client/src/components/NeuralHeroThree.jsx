@@ -40,14 +40,15 @@ export default function NeuralHeroThree({ username, stats }) {
       group = new THREE.Group();
       scene.add(group);
 
-      // Neural nodes
+      // Blue & Emerald Neural nodes on light white background
       const nodeCount = 72;
       const positions = new Float32Array(nodeCount * 3);
       const colors = new Float32Array(nodeCount * 3);
       const palette = [
-        new THREE.Color('#38bdf8'),
-        new THREE.Color('#818cf8'),
-        new THREE.Color('#34d399'),
+        new THREE.Color('#0284c7'), // Sky Blue
+        new THREE.Color('#10b981'), // Emerald Green
+        new THREE.Color('#2563eb'), // Royal Blue
+        new THREE.Color('#059669'), // Deep Emerald
       ];
 
       for (let i = 0; i < nodeCount; i += 1) {
@@ -69,16 +70,16 @@ export default function NeuralHeroThree({ username, stats }) {
       pointsGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
 
       pointsMat = new THREE.PointsMaterial({
-        size: 0.17,
+        size: 0.2,
         vertexColors: true,
         transparent: true,
-        opacity: 0.9,
+        opacity: 0.85,
       });
 
       const pointsMesh = new THREE.Points(pointsGeo, pointsMat);
       group.add(pointsMesh);
 
-      // Synaptic edges between nearby nodes
+      // Synaptic edges in vibrant teal-blue
       const linePositions = [];
       const maxDistSq = 3.2 * 3.2;
       for (let i = 0; i < nodeCount; i += 1) {
@@ -102,9 +103,9 @@ export default function NeuralHeroThree({ username, stats }) {
       linesGeo = new THREE.BufferGeometry();
       linesGeo.setAttribute('position', new THREE.Float32BufferAttribute(linePositions, 3));
       linesMat = new THREE.LineBasicMaterial({
-        color: '#38bdf8',
+        color: '#0ea5e9',
         transparent: true,
-        opacity: 0.22,
+        opacity: 0.28,
       });
       const linesMesh = new THREE.LineSegments(linesGeo, linesMat);
       group.add(linesMesh);
@@ -168,7 +169,7 @@ export default function NeuralHeroThree({ username, stats }) {
   }, []);
 
   return (
-    <section className="relative overflow-hidden rounded-2xl border border-slate-800/90 bg-gradient-to-br from-[#081226] via-[#0a132c] to-[#0f172a] shadow-2xl shadow-sky-950/30">
+    <section className="relative overflow-hidden rounded-2xl border border-sky-200/80 bg-gradient-to-br from-white via-sky-50/90 to-emerald-50/90 shadow-lg shadow-sky-900/5">
       {/* Three.js r181 Canvas Mount */}
       <div
         ref={containerRef}
@@ -177,41 +178,44 @@ export default function NeuralHeroThree({ username, stats }) {
       />
       {!webglReady && (
         <div
-          className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(56,189,248,0.18),transparent_55%)]"
+          className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(14,165,233,0.14),rgba(16,185,129,0.12),transparent_60%)]"
           aria-hidden="true"
         />
       )}
 
       {/* Hero Foreground Overlay */}
-      <div className="relative z-10 pointer-events-none px-6 py-8 sm:px-10 sm:py-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 bg-gradient-to-r from-[#060913]/85 via-[#060913]/55 to-transparent">
+      <div className="relative z-10 pointer-events-none px-6 py-8 sm:px-10 sm:py-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 bg-gradient-to-r from-white/90 via-white/65 to-transparent">
         <div className="max-w-2xl space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-mono">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-sky-50 to-emerald-50 border border-sky-200 text-sky-700 text-xs font-mono font-semibold">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             <span>THREE.JS r181 NEURAL GRAPH • AUTHENTICATED WORKSPACE</span>
           </div>
-          <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
-            Welcome back, <span className="text-sky-400">{username}</span>
+          <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+            Welcome back,{' '}
+            <span className="bg-gradient-to-r from-sky-600 to-emerald-600 bg-clip-text text-transparent">
+              {username}
+            </span>
           </h1>
-          <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
             Master production AI systems across Python &amp; Scikit-Learn, PyTorch &amp; CUDA,
             Hugging Face LoRA, LangChain Vector RAG, Agentic MCP, and vLLM on NVIDIA DGX.
           </p>
         </div>
 
         <div className="grid grid-cols-3 gap-3 sm:gap-4 shrink-0">
-          <div className="rounded-xl bg-slate-950/80 backdrop-blur border border-slate-800 px-4 py-3 text-center">
-            <div className="text-xl sm:text-2xl font-bold text-white">{stats.moduleCount}</div>
-            <div className="text-[11px] font-mono text-slate-400 uppercase">AI Modules</div>
+          <div className="rounded-xl bg-white/90 backdrop-blur border border-sky-200/80 px-4 py-3 text-center shadow-sm">
+            <div className="text-xl sm:text-2xl font-bold text-slate-900">{stats.moduleCount}</div>
+            <div className="text-[11px] font-mono text-slate-500 uppercase">AI Modules</div>
           </div>
-          <div className="rounded-xl bg-slate-950/80 backdrop-blur border border-slate-800 px-4 py-3 text-center">
-            <div className="text-xl sm:text-2xl font-bold text-sky-400">{stats.lessonCount}</div>
-            <div className="text-[11px] font-mono text-slate-400 uppercase">PDF Lessons</div>
+          <div className="rounded-xl bg-white/90 backdrop-blur border border-sky-200/80 px-4 py-3 text-center shadow-sm">
+            <div className="text-xl sm:text-2xl font-bold text-sky-600">{stats.lessonCount}</div>
+            <div className="text-[11px] font-mono text-slate-500 uppercase">PDF Lessons</div>
           </div>
-          <div className="rounded-xl bg-slate-950/80 backdrop-blur border border-slate-800 px-4 py-3 text-center">
-            <div className="text-xl sm:text-2xl font-bold text-emerald-400">
+          <div className="rounded-xl bg-white/90 backdrop-blur border border-emerald-200/80 px-4 py-3 text-center shadow-sm">
+            <div className="text-xl sm:text-2xl font-bold text-emerald-600">
               {stats.avgProgress}%
             </div>
-            <div className="text-[11px] font-mono text-slate-400 uppercase">Completed</div>
+            <div className="text-[11px] font-mono text-slate-500 uppercase">Completed</div>
           </div>
         </div>
       </div>
