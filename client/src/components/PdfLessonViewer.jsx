@@ -216,7 +216,7 @@ export default function PdfLessonViewer({
       </div>
 
       {/* Canvas Viewport */}
-      <div className="flex-1 overflow-auto p-4 sm:p-6 flex justify-center items-start bg-gradient-to-b from-slate-50 via-sky-50/30 to-emerald-50/30">
+      <div className="flex-1 overflow-auto p-4 sm:p-6 flex justify-center items-start bg-white">
         {loading && (
           <div className="my-16 flex flex-col items-center gap-3 text-slate-500">
             <div className="w-8 h-8 rounded-full border-2 border-sky-200 border-t-sky-600 animate-spin" />

@@ -73,17 +73,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-white via-sky-50/70 to-emerald-50/70 text-slate-900 flex items-center justify-center p-4 sm:p-8 relative overflow-hidden">
-      {/* Ambient blue & green soft radial glows */}
-      <div
-        className="absolute -top-40 -left-40 w-[520px] h-[520px] rounded-full bg-sky-300/25 blur-3xl pointer-events-none"
-        aria-hidden="true"
-      />
-      <div
-        className="absolute -bottom-40 -right-40 w-[520px] h-[520px] rounded-full bg-emerald-300/25 blur-3xl pointer-events-none"
-        aria-hidden="true"
-      />
-
+    <div className="min-h-screen bg-white text-slate-900 flex items-center justify-center p-4 sm:p-8 relative overflow-hidden">
       <div className="relative z-10 w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden border border-sky-200/80 bg-white shadow-2xl shadow-sky-900/10">
         {/* Left Brand & Architecture Gate Panel */}
         <div className="lg:col-span-6 p-8 sm:p-10 bg-gradient-to-br from-sky-50 via-white to-emerald-50 border-b lg:border-b-0 lg:border-r border-slate-200 flex flex-col justify-between gap-8">

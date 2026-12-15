@@ -8,7 +8,7 @@ export default function ProtectedRoute({ children }) {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-white via-sky-50 to-emerald-50 text-slate-800 gap-4">
+      <div className="min-h-screen flex flex-col items-center justify-center bg-white text-slate-800 gap-4">
         <div className="w-12 h-12 rounded-full border-2 border-sky-200 border-t-sky-600 animate-spin" />
         <p className="text-sm font-mono tracking-wide text-slate-600">
           Verifying AI Academy session...
