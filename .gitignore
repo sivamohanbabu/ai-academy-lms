@@ -1,0 +1,9 @@
+node_modules/
+dist/
+server/ai_academy.sqlite
+server/ai_academy.sqlite-wal
+server/ai_academy.sqlite-shm
+server/*.sqlite*
+.env
+.DS_Store
+*.log

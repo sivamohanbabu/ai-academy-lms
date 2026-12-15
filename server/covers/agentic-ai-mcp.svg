@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="bg-agentic-ai-mcp" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070c18"/>
+      <stop offset="55%" stop-color="#23164d"/>
+      <stop offset="100%" stop-color="#4338ca"/>
+    </linearGradient>
+    <pattern id="grid-agentic-ai-mcp" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg-agentic-ai-mcp)"/>
+  <rect width="800" height="450" fill="url(#grid-agentic-ai-mcp)"/>
+  <circle cx="670" cy="110" r="145" fill="rgba(255,255,255,0.06)"/>
+  <circle cx="670" cy="110" r="95" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <line x1="530" y1="110" x2="770" y2="110" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+  <line x1="670" y1="20" x2="670" y2="230" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+  <rect x="40" y="36" width="230" height="30" rx="15" fill="rgba(6,9,19,0.72)" stroke="rgba(255,255,255,0.22)"/>
+  <text x="56" y="56" fill="#e2e8f0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">DUMMY COVER ASSET</text>
+  <rect x="615" y="74" width="110" height="72" rx="14" fill="rgba(6,9,19,0.75)" stroke="rgba(255,255,255,0.28)"/>
+  <text x="670" y="119" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="28" font-weight="800">MCP</text>
+  <text x="42" y="248" fill="#7dd3fc" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="1.5">AGENTIC AI &AMP; MCP</text>
+  <text x="42" y="298" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="800">Autonomous Tool-Use Agents</text>
+  <text x="42" y="342" fill="#e2e8f0" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="700">&amp; Model Context Protocol</text>
+  <rect x="42" y="382" width="330" height="32" rx="8" fill="rgba(6,9,19,0.58)"/>
+  <text x="56" y="403" fill="#cbd5e1" font-family="monospace" font-size="13">AI Academy LMS • Upload custom asset in Studio</text>
+</svg>

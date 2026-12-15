@@ -1,0 +1,13 @@
+{
+  "name": "ai-academy-lms",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI Academy LMS - Full-Stack AI Learning Management System with Three.js r181, PDF.js 3.11.174, SQLite3 WAL, and IIS 8.5 deployment",
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server start"
+  }
+}
